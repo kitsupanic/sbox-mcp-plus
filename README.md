@@ -2,10 +2,12 @@
 
 Extra tools for AI assistants working in the **s&box editor**.
 
+<p>
 <picture>
   <source media="(max-width: 600px)" srcset="img/banner-narrow.svg" />
   <img src="img/banner.svg" width="100%" alt="The request “Open my menu scene and take a camera screenshot that includes the UI” passes through the sbox-mcp-plus connector and becomes two tool calls: x_open_scene and x_camera_screenshot." />
 </picture>
+</p>
 
 Install this library in your game project to let an MCP-compatible assistant
 switch scene tabs, capture cameras with UI text, inspect models, manage local

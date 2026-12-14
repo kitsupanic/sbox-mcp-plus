@@ -1,18 +1,17 @@
-<p align="center">
-  <img src="img/logo.png" alt="sbox-mcp-plus" width="200" />
-</p>
-
 # sbox-mcp-plus
 
 Extra tools for AI assistants working in the **s&box editor**.
+
+<picture>
+  <source media="(max-width: 600px)" srcset="img/banner-narrow.svg" />
+  <img src="img/banner.svg" width="100%" alt="The request “Open my menu scene and take a camera screenshot that includes the UI” passes through the sbox-mcp-plus connector and becomes two tool calls: x_open_scene and x_camera_screenshot." />
+</picture>
 
 Install this library in your game project to let an MCP-compatible assistant
 switch scene tabs, capture cameras with UI text, inspect models, manage local
 multiplayer clients, and record input diagnostics.
 
-The tools run inside the editor and connect through s&box's built-in
-`sbox-cli` MCP bridge. They appear in the `extras` toolset, with an `x_` prefix
-to keep their names separate from built-in tools.
+[Quick start](#quick-start) · [Tools](#tools) · [Troubleshooting](#troubleshooting) · [Tool reference](docs/TOOL-REFERENCE.md) · [View on sbox.game](https://sbox.game/kitsupanic/sbox_mcp_plus/)
 
 ## Requirements
 
@@ -38,46 +37,13 @@ to keep their names separate from built-in tools.
    project startup, so the first installation needs a restart. Later source edits
    hotload.
 
-4. **Configure your MCP client (optional).** If your client is already connected
-   to this s&box project, skip to step 5. The library adds its tools to the existing
-   connection; no additional server configuration is needed.
+4. **Connect your assistant.** If your MCP client is already connected to this
+   s&box project, the library adds its tools to that connection and needs no
+   extra configuration. Otherwise, [add the server](#connect-a-new-mcp-client) first.
 
-   Otherwise, add this server to your client's MCP configuration:
-
-   ```json
-   {
-     "mcpServers": {
-       "sbox": {
-         "type": "stdio",
-         "command": "pwsh",
-         "args": [
-           "-NoProfile",
-           "-File",
-           "Libraries/kitsupanic.sbox_mcp_plus/Scripts/Connect-Sbox.ps1"
-         ]
-       }
-     }
-   }
-   ```
-
-   Set the server's **working directory to your game project folder** using your
-   client's working-directory setting, or launch the client from that folder.
-   The JSON above follows the included [sample configuration](mcp.json);
-   configuration location and accepted fields depend on your client.
-
-5. **Connect and discover the tools.** Start or restart the client's MCP server.
+5. **Discover the tools.** Start or restart the client's MCP server.
    Ask your assistant to check `editor_status`, then discover the `extras`
    toolset with `list_toolsets` or search for `x_` with `search_tools`.
-
-The launcher looks for the engine in `FACEPUNCH_ENGINE` (process scope, then
-Windows user scope), then the default Steam installation folder. For a custom
-Steam library, set `FACEPUNCH_ENGINE` to the folder containing `sbox.exe`, or
-append `"-EngineDirectory", "D:/SteamLibrary/steamapps/common/sbox"` to the
-configuration's `args`, replacing the example path with your installation.
-
-The connection uses **stdio**, with no HTTP URL or port to configure. The launcher
-only attaches to an already-running editor using `--connect`; it does not open
-an editor, and disconnecting leaves the editor running.
 
 ### Try asking your assistant
 
@@ -89,7 +55,50 @@ an editor, and disconnecting leaves the editor running.
 The assistant should discover each tool's current input schema before calling it.
 For complete behavior and limits, see the [tool reference](docs/TOOL-REFERENCE.md).
 
+## Connect a new MCP client
+
+Add this server to your client's MCP configuration:
+
+```json
+{
+  "mcpServers": {
+    "sbox": {
+      "type": "stdio",
+      "command": "pwsh",
+      "args": [
+        "-NoProfile",
+        "-File",
+        "Libraries/kitsupanic.sbox_mcp_plus/Scripts/Connect-Sbox.ps1"
+      ]
+    }
+  }
+}
+```
+
+Set the server's **working directory to your game project folder** using your
+client's working-directory setting, or launch the client from that folder.
+The JSON above follows the included [sample configuration](mcp.json);
+configuration location and accepted fields depend on your client.
+
+**Custom Steam library?** The launcher looks for the engine in `FACEPUNCH_ENGINE`
+(process scope, then Windows user scope), then the default Steam installation
+folder. If yours is elsewhere, set `FACEPUNCH_ENGINE` to the folder containing
+`sbox.exe`, or append
+`"-EngineDirectory", "D:/SteamLibrary/steamapps/common/sbox"` to the
+configuration's `args`, replacing the example path with your installation.
+
+The connection uses **stdio**, with no HTTP URL or port to configure. The launcher
+only attaches to an already-running editor using `--connect`; it does not open
+an editor, and disconnecting leaves the editor running.
+
+Clients may also launch `<engine>/bin/managed/sbox-cli.exe --connect` directly.
+For your installed build's instructions, run `sbox-cli --skill sbox-cli`.
+
 ## Tools
+
+The tools run inside the editor and connect through s&box's built-in
+`sbox-cli` MCP bridge. They appear in the `extras` toolset, with an `x_` prefix
+to keep their names separate from built-in tools.
 
 ### Scenes and cameras
 
@@ -132,18 +141,18 @@ For complete behavior and limits, see the [tool reference](docs/TOOL-REFERENCE.m
 | `x_input_trace_read` | Read recorded samples in pages using the trace token. |
 | `x_input_trace_stop` | Stop the recorder without stopping Play. |
 
-## Limitations and troubleshooting
+## Troubleshooting
 
 | Situation | What to check |
 | --- | --- |
 | The client cannot connect | Open the game in the editor, enable MCP communication, and check the client's working directory. Restart its MCP server after restarting the editor. |
-| `sbox-cli.exe` is not found | Set `FACEPUNCH_ENGINE` or pass `-EngineDirectory` as described above. |
+| `sbox-cli.exe` is not found | Set `FACEPUNCH_ENGINE` or pass `-EngineDirectory` as described in [Connect a new MCP client](#connect-a-new-mcp-client). |
 | `pwsh` is not found | Install PowerShell 7 and ensure it is available on the client's PATH. |
 | The `extras` tools are missing | Restart the editor after installing the library, check for compilation errors with `editor_status`, and rediscover the tools. |
-| An older configuration uses `http://127.0.0.1:7269/mcp` | Replace it with the stdio configuration above. |
+| An older configuration uses `http://127.0.0.1:7269/mcp` | Replace it with the [stdio configuration](#connect-a-new-mcp-client). |
 | An unsaved scene cannot be opened by path | Select it by its tab name; it has no saved resource path yet. |
 
-A few limits matter when using the tools:
+## Limitations
 
 - **Screenshots in Play** capture at the live viewport resolution and resize to
   the requested dimensions. Larger output does not add detail. Edit mode renders
@@ -171,9 +180,6 @@ and installed-runtime verification are documented in the
 - [Model import reference](README-model-import.md) — inputs, results, compilation evidence, and failure handling.
 - [CLI/tool audit](docs/CLI-AUDIT.md) — compatibility and native replacement checks.
 - [Development and checks](docs/DEVELOPMENT.md) — contributor workflow and validation commands.
-
-Clients may also launch `<engine>/bin/managed/sbox-cli.exe --connect` directly.
-For your installed build's instructions, run `sbox-cli --skill sbox-cli`.
 
 ## License
 

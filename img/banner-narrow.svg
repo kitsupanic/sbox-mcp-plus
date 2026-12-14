@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 700" width="640" height="700" role="img" aria-labelledby="t d">
+  <title id="t">One request becomes two editor tool calls</title>
+  <desc id="d">The request “Open my menu scene and take a camera screenshot that includes the UI” passes through the sbox-mcp-plus connector and becomes x_open_scene and x_camera_screenshot.</desc>
+  <rect width="640" height="700" rx="24" fill="#15171C"/>
+  <path fill="none" stroke="#276FF1" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" d="M128 236V560Q128 604 172 604H184M128 440Q128 484 172 484H184"/>
+  <g transform="translate(128 342) rotate(90) scale(.2)">
+      <path fill="#276FF1" d="M-48-216V216a32 32 0 0 1-32 32H-196C-289 248-364 160-364 57V-57C-364-160-289-248-196-248H-80a32 32 0 0 1 32 32Z"/>
+      <path fill="#276FF1" d="M48-216V216a32 32 0 0 0 32 32H196C289 248 364 160 364 57V-57C364-160 289-248 196-248H80a32 32 0 0 0-32 32Z"/>
+      <path fill="#fff" d="M-26-143H26a22 22 0 0 1 22 22V-40H125a22 22 0 0 1 22 22V35a22 22 0 0 1-22 22H48V133a22 22 0 0 1-22 22H-26a22 22 0 0 1-22-22V57H-125a22 22 0 0 1-22-22V-18a22 22 0 0 1 22-22H-48V-121a22 22 0 0 1 22-22Z"/>
+  </g>
+  <text font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="34" font-weight="500" fill="#fff"><tspan x="56" y="88">“Open my menu scene</tspan><tspan x="56" y="136">and take a camera screenshot</tspan><tspan x="56" y="184">that includes the UI.”</tspan></text>
+  <text x="226" y="474" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="32" font-weight="600" fill="#fff">x_open_scene</text>
+  <text x="226" y="514" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="28" fill="#AEB9CC">Opens the scene tab</text>
+  <text x="226" y="594" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="32" font-weight="600" fill="#fff">x_camera_screenshot</text>
+  <text x="226" y="634" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="28" fill="#AEB9CC">Captures it, UI text intact</text>
+</svg>
